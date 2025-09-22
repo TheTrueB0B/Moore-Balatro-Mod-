@@ -1,3 +1,3 @@
 return {
-    ["weston_mode"] = false,
+    weston_mode = false,
 }

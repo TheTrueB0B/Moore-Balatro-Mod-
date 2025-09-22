@@ -7,9 +7,60 @@ SMODS.Atlas({
 	py = 32
 })
 
+-- Config Menu (code by ChatGpt)
+local CFG = SMODS.current_mod.config
+SMODS.current_mod.config_tab = function()
+    return {
+        n = G.UIT.ROOT,
+        config = { align = "cm", padding = 0.1, colour = G.C.BLACK, r = 0.1, emboss = 0.025 },
+        nodes = {
+            {
+                n = G.UIT.R, config = { align = "cm", padding = 0 }, -- center the whole row
+                nodes = {
+                    {
+                        n = G.UIT.C,
+                        config = { align = "cr", padding = 0.025 },
+                        nodes = {
+                            create_toggle{
+                                label = "Weston Mode",
+                                active_colour = G.C.GREEN,
+                                ref_table = CFG,
+                                ref_value = "weston_mode"
+                            }
+                        }
+                    },
+                    {
+                        n = G.UIT.C,
+                        nodes = {
+                        }
+                    },
+                    {
+                        n = G.UIT.C,
+                        config = { align = "cl", padding = 0 },
+                        nodes = {
+                            { n = G.UIT.T, config = {
+                                text = "Restart Required",
+                                colour = G.C.UI.TEXT_LIGHT,
+                                scale = 0.4,
+                                align = "lc"
+                            }}
+                        }
+                    }
+                }
+            }
+        }
+    }
+end
+
+
+
+
+-- Weston Moore
+local weston_sprite = CFG.weston_mode and "westonmode.png" or "westonjonkler.png" -- determines which weston sprite to use
+
 SMODS.Atlas{
     key = 'westonjonkler',
-    path = "westonjonkler.png",
+    path = weston_sprite,
     px = 71,
     py = 95
 }
