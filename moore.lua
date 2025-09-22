@@ -20,7 +20,7 @@ SMODS.Joker {
     rarity = 2,
     blueprint_compat = true,
     cost = 7,
-    pools = { ["Meme"] = true },
+    pools = { ["Meme"] = true }, -- adds Weston Moore to Cryptid's Meme Pack
     discovered = true,
     atlas = 'westonjonkler',
     config = { extra = { mult = 7 }, },
